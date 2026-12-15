@@ -1,0 +1,86 @@
+{
+ "tabs": [
+  {
+   "name": "ペン",
+   "key": "P",
+   "tools": [
+    "tsuke_pen",
+    "g_pen_rough",
+    "lineart_stab",
+    "lineart",
+    "pen_even",
+    "pen_dynamic",
+    "pen_taper",
+    "pen_rough",
+    "ballpoint",
+    "sign_pen"
+   ]
+  },
+  {
+   "name": "鉛筆",
+   "key": "N",
+   "tools": [
+    "pencil_grain",
+    "pencil_flat",
+    "pencil_thick",
+    "pencil_thick_soft",
+    "pencil_thick_flat",
+    "pencil_real",
+    "pencil_dark",
+    "color_pencil",
+    "sketch"
+   ]
+  },
+  {
+   "name": "筆",
+   "key": "B",
+   "tools": [
+    "oil_dry",
+    "impasto_mix",
+    "gouache",
+    "oil",
+    "oil_flat",
+    "flat",
+    "oil_pastel",
+    "water_opaque",
+    "water_clear",
+    "water_edge",
+    "ink_dry",
+    "ink_light",
+    "paint",
+    "air_hard",
+    "air_soft",
+    "charcoal",
+    "chalk",
+    "pastel",
+    "crayon"
+   ]
+  },
+  {
+   "name": "消しゴム",
+   "key": "E",
+   "tools": [
+    "eraser_soft",
+    "erase_hatch",
+    "erase_diag",
+    "erase_dots",
+    "erase_swirl",
+    "erase_fine",
+    "erase_radial"
+   ]
+  },
+  {
+   "name": "効果",
+   "key": null,
+   "tools": [
+    "hatch",
+    "hatch2",
+    "hatch4",
+    "swirl",
+    "dots",
+    "mesh",
+    "fabric_air"
+   ]
+  }
+ ]
+}

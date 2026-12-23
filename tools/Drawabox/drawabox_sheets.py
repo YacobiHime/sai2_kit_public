@@ -116,11 +116,20 @@ def sheet_boxes():
 SHEETS = [sheet_superimposed, sheet_ghosted_lines, sheet_planes, sheet_ellipse_table,
           sheet_funnels, sheet_rough_perspective, sheet_boxes]
 
+def pixel_layer(img, psd):
+    """透明部分をレイヤーマスクではなく、ふつうの透明として持つレイヤーを作る（黒いマスクが付くと、描いても表示されない）"""
+    l = PixelLayer.frompil(img, psd, 'L', compression=Compression.RLE); r = l._record; ids = [int(c.id) for c in r.channel_info]
+    if -2 in ids:
+        m, t = ids.index(-2), ids.index(-1)
+        l._channels[t].data = l._channels[m].data; l._channels[t].compression = l._channels[m].compression; r.channel_info[t].length = r.channel_info[m].length
+        del l._channels[m]; del r.channel_info[m]; r.mask_data = None
+    return l
+
 def save_psd(path, guide):
     psd = PSDImage.new('RGB', (W, H))
     for name, img in [('紙', Image.new('RGBA', (W, H), (255, 255, 255, 255))), ('ガイド', guide),
                       ('練習', Image.new('RGBA', (W, H), (0, 0, 0, 0)))]:
-        l = PixelLayer.frompil(img, psd, 'L', compression=Compression.RLE); l.name = name; psd.append(l)
+        l = pixel_layer(img, psd); l.name = name; psd.append(l)
     psd.save(path)
 
 def main(out_root=None):

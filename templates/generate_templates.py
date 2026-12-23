@@ -16,9 +16,15 @@ def new(w,h,dpi=350):
     p=PSDImage.new('RGB',(w,h))
     p._record.image_resources[Resource.RESOLUTION_INFO]=ImageResource(key=Resource.RESOLUTION_INFO,name='',data=ResoulutionInfo(horizontal=dpi<<16,horizontal_unit=1,width_unit=1,vertical=dpi<<16,vertical_unit=1,height_unit=1))
     return p
+def pixel_layer(img,psd):   # 透明部分をレイヤーマスクではなく、ふつうの透明として持つレイヤーを作る（マスクだと描いても表示されない）
+    l=PixelLayer.frompil(img,psd,'L',compression=Compression.RLE); r=l._record; ids=[int(c.id) for c in r.channel_info]
+    if -2 in ids:
+        m,t=ids.index(-2),ids.index(-1); l._channels[t].data=l._channels[m].data; l._channels[t].compression=l._channels[m].compression; r.channel_info[t].length=r.channel_info[m].length
+        del l._channels[m]; del r.channel_info[m]; r.mask_data=None
+    return l
 def lay(psd,w,h,name,img=None,mode=BlendMode.NORMAL,op=1.0,vis=True,parent=None):
     img=img or Image.new('RGBA',(w,h),(0,0,0,0))
-    l=PixelLayer.frompil(img,psd,'L',compression=Compression.RLE); l.name=name; l.blend_mode=mode; l.opacity=int(op*255); l.visible=vis
+    l=pixel_layer(img,psd); l.name=name; l.blend_mode=mode; l.opacity=int(op*255); l.visible=vis
     (psd if parent is None else parent).append(l); return l
 def grp(psd,name):
     g=Group.new(psd,'G'); g.name=name; return g

@@ -81,14 +81,22 @@ def line_layer(line_alpha):
 def save_psd(path, layers):
     from psd_tools import PSDImage
     from psd_tools.api.layers import PixelLayer
-    from psd_tools.constants import BlendMode
+    from psd_tools.constants import BlendMode, Compression
     from PIL import Image
+    def pixel_layer(img, psd):
+        """透明部分をレイヤーマスクではなく、ふつうの透明として持つレイヤーを作る（黒いマスクが付くと、描いても表示されない）"""
+        l = PixelLayer.frompil(img, psd, 'L', compression=Compression.RLE); r = l._record; ids = [int(c.id) for c in r.channel_info]
+        if -2 in ids:
+            m, t = ids.index(-2), ids.index(-1)
+            l._channels[t].data = l._channels[m].data; l._channels[t].compression = l._channels[m].compression; r.channel_info[t].length = r.channel_info[m].length
+            del l._channels[m]; del r.channel_info[m]; r.mask_data = None
+        return l
     h, w = layers[0][1].shape[:2]
     psd = PSDImage.new('RGB', (w, h))
     for name, arr, mode, opacity, visible in layers:
         if arr.shape[2] == 3: pil = Image.fromarray(cv2.cvtColor(arr, cv2.COLOR_BGR2RGB)).convert('RGBA')
         else: pil = Image.fromarray(cv2.cvtColor(arr, cv2.COLOR_BGRA2RGBA))
-        lay = PixelLayer.frompil(pil, psd, 'layer')
+        lay = pixel_layer(pil, psd)
         lay.name = name
         lay.blend_mode = mode; lay.opacity = int(opacity * 255); lay.visible = visible
         psd.append(lay)

@@ -8,7 +8,7 @@ PaintTool SAI Ver.2 に、ブラシ・用紙質感・制作テンプレート・
 
 ## 追加されるもの
 
-### ツール（5つのタブ・合計52本）
+### ツール（5つのタブ・合計78本）
 
 | タブ | キー※ | 主なツール |
 |---|---|---|
@@ -20,11 +20,14 @@ PaintTool SAI Ver.2 に、ブラシ・用紙質感・制作テンプレート・
 
 ※キーはセットアップ中に「割り当てる」を選んだ場合だけ。割り当てると、キーを押すたびにそのタブで**最後に使ったツール**に切り替わります（CLIP STUDIO PAINT のサブツールに近い動き）。
 
+**名前の2行目に「新」が付くブラシ（26本）**は、素材を作り直した第2版です。元のブラシのすぐ隣に並ぶので、好みで選んでください。カケアミなどの散布ブラシは、1本に模様が4種類入っていて、描くたびに変わります（複数画像の散布に対応した、2026年7月以降の SAI2 が必要です）。
+
 ### 素材（すべて自作）
 - ブラシ形状：フラット、オイルパステル、かすれ、消しゴム用の模様6種
 - ブラシテクスチャ：鉛筆の紙目、粗目紙、漆喰風、網目、細かい粒
 - 用紙質感：水彩紙（荒目・細目）、ケント紙、わら半紙、クラフト紙
 - 散布パターン：斜線、カケアミ2種、ぐるぐる、粒子
+- 名前に「_新」が付くものは、線に入り抜きを付けたり、ムラと繰り返しを減らしたりした第2版です
 
 ### 制作テンプレート（`ピクチャ\sai2\テンプレート`、PSD）
 らくがき／SNS縦4:5（正方形・3:4の切り抜き範囲つき）／立ち絵（ノベルゲーム向け、表情差分フォルダつき）／イベントCG・背景（三分割線・メッセージ枠の目安）／キャラ設定画（三面図＋カラー見本）／表情差分シート（9表情）／将棋の駒（クリッピング設定済み）／4コマ漫画
@@ -73,4 +76,4 @@ SAI2 の「その他 → ショートカットキーの割り当て」で設定�
 ---
 
 ## English summary
-A starter kit for PaintTool SAI Ver.2 (Windows). Running `セットアップ.bat` **adds** five tool tabs (pens, pencils, brushes, erasers, effects; 52 tools), original brush shapes / textures / paper textures, layered PSD templates (character sheet, expression sheet, visual-novel sprite, event CG, SNS, 4-panel comic, shogi piece), and generators for daily drawing-practice sheets. Your existing SAI2 tabs and tools are kept (a backup is made). Not affiliated with SYSTEMAX, XPPen, CELSYS or Drawabox. SAI2 itself is not included. Tested with SAI2 Alpha 2026-10-19. Scripts: MIT. Images: CC BY 4.0.
+A starter kit for PaintTool SAI Ver.2 (Windows). Running `セットアップ.bat` **adds** five tool tabs (pens, pencils, brushes, erasers, effects; 78 tools), original brush shapes / textures / paper textures, layered PSD templates (character sheet, expression sheet, visual-novel sprite, event CG, SNS, 4-panel comic, shogi piece), and generators for daily drawing-practice sheets. Your existing SAI2 tabs and tools are kept (a backup is made). Not affiliated with SYSTEMAX, XPPen, CELSYS or Drawabox. SAI2 itself is not included. Tested with SAI2 Alpha 2026-10-19. Scripts: MIT. Images: CC BY 4.0.
